@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Casa</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icono-192.png">
-<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icono-180.png">
 <meta name="apple-mobile-web-app-title" content="Casa">
 <meta name="theme-color" content="#1F75A6">
 <script>
   const APP = 'https://script.google.com/macros/s/AKfycbzsjQYb_WWiIzHeiV50KxzOjfVf63cRSoXpKHCFm-EWRrBmfvzbZj9zGtU0fGoUBdV_/exec';
+  // Android la instala como app, con su ícono. En iPhone no se declara: ahí conviene que abra en Safari,
+  // donde ya está iniciada la sesión de Google.
+  if (/Android/i.test(navigator.userAgent)) {
+    const m = document.createElement('link');
+    m.rel = 'manifest';
+    m.href = 'manifest.webmanifest?v=2';
+    document.head.append(m);
+  }
   // El ícono instalado abre esta página con ?abrir y pasa directo a la app.
   if (new URLSearchParams(location.search).has('abrir')) location.replace(APP);
   // Sin ?abrir muestra las instrucciones, y deja en la barra la dirección que hay que guardar.
@@ -28,8 +35,8 @@
 <body><main>
   <img src="icono-192.png" alt="">
   <h1>Casa</h1>
-  <p><b>iPhone (Safari):</b> tocá Compartir y elegí Agregar a inicio. Si aparece "Abrir como app web", desactivalo.</p>
-  <p><b>Android (Chrome):</b> abrí el menú ⋮ y elegí Agregar a pantalla principal.</p>
+  <p><b>iPhone (Safari):</b> tocá Compartir y elegí Agregar a inicio. Si aparece "Abrir como app web", desactivalo. Hacelo desde esta página, antes de tocar Abrir la app.</p>
+  <p><b>Android (Chrome):</b> abrí el menú ⋮ y elegí Instalar app o Agregar a pantalla principal. Hacelo desde esta página, antes de tocar Abrir la app.</p>
   <a id="abrir" href="?abrir">Abrir la app</a>
 </main></body>
 </html>
