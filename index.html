@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Casa</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icono-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://luchoba91.github.io/casa/icono-180.png?v=3">
 <meta name="apple-mobile-web-app-title" content="Casa">
 <meta name="theme-color" content="#1F75A6">
 <script>
@@ -19,10 +19,14 @@
     m.href = 'manifest.webmanifest?v=2';
     document.head.append(m);
   }
-  // El ícono instalado abre esta página con ?abrir y pasa directo a la app.
-  if (new URLSearchParams(location.search).has('abrir')) location.replace(APP);
-  // Sin ?abrir muestra las instrucciones, y deja en la barra la dirección que hay que guardar.
-  else history.replaceState(null, '', '?abrir');
+  // El ícono instalado abre esta página con ?abrir y pasa directo a la app. Si en esta pestaña ya se
+  // mostraron las instrucciones, no salta: si no, al recargar se agregaría el ícono de Google.
+  if (new URLSearchParams(location.search).has('abrir') && !sessionStorage.getItem('instalando')) {
+    location.replace(APP);
+  } else {
+    sessionStorage.setItem('instalando', '1');
+    history.replaceState(null, '', '?abrir');
+  }
 </script>
 <style>
   body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EEF4F6;color:#0E1A1E;font:16px/1.5 system-ui,sans-serif}
@@ -37,6 +41,6 @@
   <h1>Casa</h1>
   <p><b>iPhone (Safari):</b> tocá Compartir y elegí Agregar a inicio. Si aparece "Abrir como app web", desactivalo. Hacelo desde esta página, antes de tocar Abrir la app.</p>
   <p><b>Android (Chrome):</b> abrí el menú ⋮ y elegí Instalar app o Agregar a pantalla principal. Hacelo desde esta página, antes de tocar Abrir la app.</p>
-  <a id="abrir" href="?abrir">Abrir la app</a>
+  <a href="https://script.google.com/macros/s/AKfycbzsjQYb_WWiIzHeiV50KxzOjfVf63cRSoXpKHCFm-EWRrBmfvzbZj9zGtU0fGoUBdV_/exec">Abrir la app</a>
 </main></body>
 </html>
